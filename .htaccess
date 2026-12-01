@@ -1,0 +1,13 @@
+RewriteEngine On
+RewriteBase /montsand-hrm/
+
+# Route root & assets directly into frontend/dist
+RewriteRule ^$ frontend/dist/index.html [L]
+RewriteCond %{REQUEST_URI} !^/montsand-hrm/frontend/dist/
+RewriteCond %{DOCUMENT_ROOT}/montsand-hrm/frontend/dist/$1 -f
+RewriteRule ^(.*)$ frontend/dist/$1 [L]
+
+# SPA fallback
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ frontend/dist/index.html [L]
